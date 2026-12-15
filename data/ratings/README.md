@@ -1,6 +1,6 @@
 # Human ratings
 
-Download `participant-data.zip` from OSF and [extract it in the repository root](../../docs/access.md). This folder contains the file guide on GitHub.
+Download `participant-data.zip` from [OSF](https://osf.io/bf75k/) and [extract it in the repository root](../../docs/access.md). This folder contains the file guide on GitHub.
 
 Each of 180 observers judged 180 performances in one of five conditions. The tables use release-specific participant codes. See the [data dictionary](../../docs/codebook.md#ratings) for condition names and scoring.
 

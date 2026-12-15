@@ -10,12 +10,12 @@ Huakun Liu, Xin Wei, Miao Cheng, Felix Dollack, Victor Schneider, Chien-Chung Ch
 
 For access to the original motion data used in this study, visit the [DIEM-A dataset website](https://www.cr-ict.riec.tohoku.ac.jp/diem-a/). See [access and reuse](docs/access.md) for participant privacy, materials outside the release and reuse terms.
 
-Each of 180 observers judged 180 performances in one of five conditions. **Participant data are distributed separately through OSF** in `participant-data.zip`. See the [access guide](docs/access.md) for file locations and setup. The GitHub repository contains the code, aggregate results, bilingual study texts, model forecasts and prompts.
+Each of 180 observers judged 180 performances in one of five conditions. **[Participant data are available only on OSF](https://osf.io/bf75k/)** in `participant-data.zip`. See the [access guide](docs/access.md) for file locations and setup. The GitHub repository contains the code, aggregate results, bilingual study texts, model forecasts and prompts.
 
 | Study material | Files |
 |---|---|
 | Performances and text stimuli | [Item key, intended labels and neutralized scenarios](data/stimuli.csv) and [English and Japanese movement descriptions](data/descriptions/) |
-| Human judgments | [900 aggregate response distributions](data/human_counts.csv) on GitHub. [Trial responses, scores and behavior](docs/access.md) on OSF. |
+| Human judgments | [900 aggregate response distributions](data/human_counts.csv) on GitHub. [Trial responses, scores and behavior on OSF](https://osf.io/bf75k/). |
 | Model forecasts | [8,280 primary and 540 generic sensitivity forecasts](data/forecasts.csv), [1,800 single-trait forecasts](data/individual/single_trait.csv) and [1,800 full-profile forecasts](data/individual/full_profile.csv) |
 | Elicitation procedure | [Generic templates](prompts/README.md), [20 personality templates](prompts/personality/) and [model settings](results/supplementary_data_2/audit/settings.csv) |
 
@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 python reproduce.py counts
 ```
 
-For the full analysis, extract `participant-data.zip` from OSF into the repository root and run `python reproduce.py all`. The full run takes several minutes and writes to `output/`, leaving `data/` and `results/` unchanged. It also prints the temporal cue counts for the bilingual descriptions.
+For the full analysis, download `participant-data.zip` from [OSF](https://osf.io/bf75k/), extract it into the repository root, and run `python reproduce.py all`. The full run takes several minutes and writes to `output/`, leaving `data/` and `results/` unchanged. It also prints the temporal cue counts for the bilingual descriptions.
 
 | To run a single stage | What it computes |
 |---|---|

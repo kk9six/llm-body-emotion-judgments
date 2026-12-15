@@ -24,7 +24,7 @@ def main():
 
         if missing_inputs(individual=stage != "ratings"):
             parser.error(
-                "Extract participant-data.zip from OSF into the repository root first "
+                "Download participant-data.zip from https://osf.io/bf75k/ and extract it in the repository root "
                 "(see docs/access.md). The counts and figures stages work without it."
             )
 

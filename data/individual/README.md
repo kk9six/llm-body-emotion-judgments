@@ -1,6 +1,6 @@
 # Individual differences and response behavior
 
-The score and behavior tables are supplied in [the OSF participant archive](../../docs/access.md). The two model forecast tables and prompt templates are included on GitHub.
+The score and behavior tables are supplied in [the OSF participant archive](https://osf.io/bf75k/). The two model forecast tables and prompt templates are included on GitHub.
 
 Run `python reproduce.py individual` from the repository root. The analyses use these files and the [human ratings](../ratings/). The [data dictionary](../../docs/codebook.md#individual-differences-and-response-behavior) explains scales, trial exclusions and group definitions.
 

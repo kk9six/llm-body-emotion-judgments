@@ -4,7 +4,7 @@ The study recorded informed consent and received approval from the Institutional
 
 ## Participant data on the Open Science Framework (OSF)
 
-The six pseudonymized CSVs are distributed together in `participant-data.zip` on OSF. For access to the participant archive, contact the corresponding authors listed below. The preregistration links in the README refer to study protocols.
+Download `participant-data.zip` from the [OSF participant data project](https://osf.io/bf75k/). The archive contains six pseudonymized CSV files. The two preregistration links in the README refer to the study protocols.
 
 Extract the ZIP at the repository root, alongside `reproduce.py`. It adds these files to the existing subdirectories.
 
