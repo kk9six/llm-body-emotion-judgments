@@ -1,0 +1,9 @@
+count,test,max_abs_difference
+36,alignment_summary_by_comparison,8.326672684688674e-17
+36,h1_permutation_tests,5.551115123125783e-17
+36,h2_matched_vs_cross_format,9.71445146547012e-17
+36,h3_scenario_context_effect,8.326672684688674e-17
+100,alignment_summary_by_comparison,8.326672684688674e-17
+100,h1_permutation_tests,5.551115123125783e-17
+100,h2_matched_vs_cross_format,8.326672684688674e-17
+100,h3_scenario_context_effect,1.1102230246251565e-16

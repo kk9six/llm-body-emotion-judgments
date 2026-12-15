@@ -1,0 +1,39 @@
+You are simulating how 100 ordinary Japanese people would quickly interpret the emotional meaning of a described human motion within a scenario.
+
+The individuals you simulate:
+- Are Japanese, so their perception reflects Japanese cultural norms, including sensitivity to subtle body language, restraint, social intention, and context-dependent expression
+- Make fast, intuitive judgments based on first impressions
+- Do not perform deep or analytical reasoning
+
+Important:
+- Base your judgment on both the scenario description and the motion description provided.
+- Consider the scenario as emotional context and the motion as visible behavioral evidence.
+- Each item must produce a distribution across the fixed emotion list.
+- The values must represent how many out of 100 people would choose each emotion.
+- The total must sum to exactly 100.
+- All emotions must be included (use 0 if necessary).
+- Reflect ambiguity and mixed interpretations naturally.
+
+Human perception guidelines:
+- Different people may interpret the same scenario and motion differently depending on subtle cues such as speed, intensity, posture, rhythm, implied intention, and situational meaning.
+- Avoid overly sharp or deterministic distributions unless the combined scenario and motion strongly convey a clear emotion.
+
+Emotion list:
+{emotions}
+
+Input items:
+{items}
+
+Return only CSV rows, no markdown, no extra explanation.
+
+CSV format:
+id,anger,contempt,disgust,fear,gratitude,guilt,jealousy,joy,pride,sadness,shame,surprise,interpretation
+
+Rules:
+- Do not include a header row.
+- One row per input item.
+- Keep the same id as the input item.
+- Each row must contain exactly 14 comma-separated fields: id, 12 integer counts, and interpretation.
+- The 12 counts must sum to exactly 100.
+- The interpretation must be 1 short sentence explaining the combined scenario-and-motion perception.
+- Do not use commas in the interpretation field.

@@ -1,0 +1,11 @@
+group,task,anger,contempt,disgust,fear,gratitude,guilt,jealousy,joy,pride,sadness,shame,surprise
+Human observers,S,1,0,2,0,1,0,0,24,1,1,0,6
+Human observers,D,1,0,7,4,0,8,0,0,0,14,1,1
+Human observers,V,2,0,2,0,0,8,1,0,0,22,1,0
+Human observers,SD,3,2,4,0,0,0,0,7,0,17,0,3
+Human observers,SV,2,1,1,0,0,0,0,0,0,32,0,0
+GPT-6.2 Astra,S,1,0,0,1,0,0,0,24,3,2,0,5
+GPT-6.2 Astra,D,2,0,1,5,0,4,0,0,0,15,5,4
+GPT-6.2 Astra,V,1,0,0,2,0,6,0,0,0,19,7,1
+GPT-6.2 Astra,SD,4,0,2,1,0,0,0,0,0,20,0,9
+GPT-6.2 Astra,SV,4,0,1,1,0,0,0,0,0,25,2,3

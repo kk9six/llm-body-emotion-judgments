@@ -1,0 +1,14 @@
+model,tag,count,inputs,temperature,thinking_level,reasoning_effort,max_output_tokens,video_fps,visual_input,invalid_saved_attempts,comma_quoting_instructions
+GPT-5.5,gpt-5.5-2026-04-23,36,540,,,,6000,,,,
+GPT-6.2 Astra,gpt-6.2-astra,36,900,,medium,,6000,4.0,ordered_png_frames,,
+Gemini 3.8 Flash,gemini-3.8-flash,36,900,,medium,,6000,4.0,,2.0,
+Gemini 4 Neon,gemini-4-neon,36,900,,medium,,6000,4.0,,,
+GPT-OSS 120B,gpt-oss:120b,36,540,,,low,6000,,,72.0,
+GPT-OSS 20B,gpt-oss:20b,36,540,,,low,6000,,,548.0,
+Muse-Glimmer 30B,muse-glimmer:30b,36,900,,,,6000,4.0,ordered_png_frames,43.0,
+GLM-4.7 Flash,glm-4.7-flash:latest,36,540,,,,6000,,,111.0,
+Gemma 4 31B,gemma4:31b,36,900,,,,6000,4.0,ordered_png_frames,7.0,
+Gemma 3 27B,gemma3:27b,36,540,,,,6000,,,3143.0,
+Qwen 3.8 27B,qwen3.8:27b,36,540,,,none,6000,,,436.0,
+Qwen 4,qwen4:latest,36,540,,,none,6000,,,1115.0,
+GPT-5.5 (100),gpt-5.5-2026-04-23,100,540,,,,6000,,,,432.0

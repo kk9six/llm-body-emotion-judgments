@@ -1,0 +1,19 @@
+# Participant data extracted locally from OSF
+/data/ratings/*.csv
+/data/individual/scores.csv
+/data/individual/label_behavior.csv
+/data/individual/grid_behavior.csv
+/results/source_data/fig2_observers.csv
+
+# Local media and generated files
+/data/frames/
+/output/
+*.zip
+*.log
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store

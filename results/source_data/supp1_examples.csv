@@ -1,0 +1,11 @@
+intended,condition,anger,contempt,disgust,fear,gratitude,guilt,jealousy,joy,pride,sadness,shame,surprise
+sadness,described_motion,1,0,7,4,0,8,0,0,0,14,1,1
+sadness,scenario,1,0,2,0,1,0,0,24,1,1,0,6
+sadness,scenario_described_motion,3,2,4,0,0,0,0,7,0,17,0,3
+sadness,scenario_visualized_motion,2,1,1,0,0,0,0,0,0,32,0,0
+sadness,visualized_motion,2,0,2,0,0,8,1,0,0,22,1,0
+joy,described_motion,0,0,0,1,0,0,1,27,0,0,0,7
+joy,scenario,2,0,1,0,0,0,0,28,3,0,0,2
+joy,scenario_described_motion,1,0,1,0,0,0,0,30,1,0,0,3
+joy,scenario_visualized_motion,0,0,0,0,0,0,0,36,0,0,0,0
+joy,visualized_motion,0,0,0,0,0,0,0,36,0,0,0,0

@@ -1,0 +1,4 @@
+model,model_class,converged,log_likelihood,n_observations,family,participant_variance,item_variance,residual_variance,dispersion,message,analysis,moderator,score
+h6_full,GLMMResult,True,-15446.793241060643,32399,binomial,0.03585477256342715,1.875334295218161,,,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH,condition_moderation,Alexithymia,z_alexithymia_total
+h6_reduced,GLMMResult,True,-15448.599893539089,32399,binomial,0.03731357366040854,1.8753413592386552,,,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH,condition_moderation,Alexithymia,z_alexithymia_total
+h6_emotion_condition,GLMMResult,True,-14686.414989314802,32399,binomial,0.042971932255901665,1.0760941512038125,,,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH,exploratory_saturated_emotion_condition,Alexithymia,z_alexithymia_total
