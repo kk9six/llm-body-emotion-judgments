@@ -99,7 +99,6 @@ h1 {
 .project-links a:hover { background: var(--mist); border-color: var(--blue) }
 .project-links button:disabled { color: var(--muted); background: #f5f7f9; border-color: var(--line); cursor: default }
 .project-links button span { font-size: 12px; font-weight: 400 }
-.motion-credit { margin-top: 7px; color: var(--muted); font-size: 13px }
 .abstract {
   max-width: 62rem;
   margin: var(--abstract-gap) auto 0;
@@ -482,7 +481,6 @@ figcaption { margin-top: 20px }
   .authors { margin: 14px 0 7px; gap: 2px 11px; font-size: 13px; line-height: 1.4 }
   .institutions { gap: 0 10px; font-size: 12px }
   .project-links { margin-top: 12px }
-  .motion-credit { font-size: 12px; margin-top: 6px }
   .abstract { padding-inline: 2%; font-size: 15px; line-height: 1.48; text-wrap: pretty }
   .abstract strong { text-wrap: balance }
   .steps { margin-inline: 2% }
