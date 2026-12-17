@@ -1,6 +1,0 @@
-outcome,trait,test,chi_square,df,p_value,p_value_bh_within_outcome
-valence,extraversion,condition_x_trait,12.1656755543682,4,0.016160857990981194,0.08080428995490596
-valence,agreeableness,condition_x_trait,2.8718114022527,4,0.5795014798334265,0.5795014798334265
-valence,conscientiousness,condition_x_trait,6.708840972587506,4,0.15209819401850738,0.25349699003084564
-valence,emotional_stability,condition_x_trait,5.509358495518311,4,0.2389080841356269,0.2986351051695336
-valence,openness,condition_x_trait,8.043986526787291,4,0.0899801360040568,0.224950340010142

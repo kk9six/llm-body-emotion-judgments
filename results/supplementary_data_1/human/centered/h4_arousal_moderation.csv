@@ -1,6 +1,0 @@
-outcome,trait,test,chi_square,df,p_value,p_value_bh_within_outcome
-arousal,extraversion,condition_x_trait,0.7746129871838444,4,0.9418187800703706,0.9418187800703706
-arousal,agreeableness,condition_x_trait,2.4782527325112405,4,0.6485341662774058,0.9418187800703706
-arousal,conscientiousness,condition_x_trait,6.131309031221862,4,0.18955429599053558,0.9092535825420628
-arousal,emotional_stability,condition_x_trait,4.325833093229811,4,0.3637014330168251,0.9092535825420628
-arousal,openness,condition_x_trait,1.170927577557707,4,0.8828616141432561,0.9418187800703706

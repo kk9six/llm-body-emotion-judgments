@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Large language models augment human estimates of emotion judgments of body movement but fail to replicate interpretive diversity</title>
+  <meta name="description" content="Try a body movement judgment and compare 36 observers’ choices with a language model’s forecast across five presentation conditions.">
+  <link rel="stylesheet" href="./study.css">
+  <script src="./study.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="masthead">
+      <h1><span>Large language models augment human estimates</span> <span>of emotion judgments of body movement</span> <span>but fail to replicate interpretive diversity</span></h1>
+      <p class="authors">
+        <span><a href="https://hkliu.com/">Huakun Liu</a><sup>1,2</sup></span>
+        <span><a href="https://xin-we.github.io/">Xin Wei</a><sup>1,2</sup></span>
+        <span>Miao Cheng<sup>2</sup></span>
+        <span><a href="https://felixdollack.github.io/aboutme/">Felix Dollack</a><sup>1</sup></span>
+        <span>Victor Schneider<sup>2</sup></span>
+        <span>Chien-Chung Chen<sup>3</sup></span>
+        <span>Hideaki Uchiyama<sup>1</sup></span>
+        <span><a href="https://carelab.info/en/">Kiyoshi Kiyokawa</a><sup>1</sup></span>
+        <span><a href="https://www.monicaperusquia.com/">Monica Perusquia-Hernandez</a><sup>1</sup></span>
+      </p>
+      <p class="institutions">
+        <span><sup>1</sup>Nara Institute of Science and Technology</span>
+        <span><sup>2</sup>Tohoku University</span>
+        <span><sup>3</sup>National Taiwan University</span>
+      </p>
+      <div class="project-links" role="group" aria-label="Project resources">
+        <a href="https://github.com/kk9six/llm-body-emotion-judgments">GitHub</a>
+        <button type="button" disabled>arXiv <span>Coming soon</span></button>
+        <a href="https://osf.io/bf75k">OSF</a>
+        <a href="https://www.cr-ict.riec.tohoku.ac.jp/diem-a/">DIEM-A <span>data source</span></a>
+      </div>
+      <p class="motion-credit">Motion data from DIEM-A (<a href="https://www.riec.tohoku.ac.jp/~kitamura/PDF/DIEM-A_ACII2025_Cheng.pdf"
+        title="Miao Cheng, Chia-huei Tseng, Ken Fujiwara, Victor Schneider and Yoshifumi Kitamura. Asian Emotional Body Movement Database: Diverse Intercultural E-Motion Database of Asian Performers (DIEM-A). ACII 2025.">Cheng et al., ACII 2025</a>).</p>
+    </div>
+
+    <section id="experiment" aria-label="One performance in two studies">
+      <div class="steps" role="group" aria-label="Choose an experiment step">
+        <button aria-pressed="true" aria-controls="movement trial"><span>1</span>Human judgment</button>
+        <button aria-pressed="false" aria-controls="movement forecast"><span>2</span>LLM forecast</button>
+        <button aria-pressed="false" aria-controls="counts"><span>3</span>Compare</button>
+      </div>
+      <div class="scene" id="demonstration">
+        <div class="stage" id="movement">
+          <video id="motion-clip" width="756" height="756" muted playsinline loop preload="auto"
+                 data-src="./media/performance.mp4" aria-label="A person brings both hands forward, holds his head, squats and shakes his head."></video>
+          <button class="play" aria-controls="motion-clip">Play motion</button>
+          <p id="unavailable" hidden>The animation could not load.
+            The person brings both hands forward, holds his head, squats and shakes his head.</p>
+        </div>
+        <div class="explain" id="trial">
+          <h2>What emotion do you see?</h2>
+          <p>Choose the label that best fits your first impression.
+            In this condition, observers watched once without a scenario.</p>
+          <div id="choices" role="group" aria-label="Choose one emotion"></div>
+          <div class="action">
+            <button id="see-forecast">See the forecast</button>
+            <small id="response" aria-live="polite">Your choice stays on this page.</small>
+          </div>
+        </div>
+        <div class="explain" id="forecast" hidden>
+          <h2>How does an LLM simulate 36 people’s judgments?</h2>
+          <p>The animation loops here for reference.
+            GPT-6.2 Astra received 43 ordered images sampled at four frames per second.
+            In one response, it predicted how 36 Japanese viewers would distribute their votes across twelve emotions.</p>
+          <dl class="prediction" aria-label="GPT-6.2 Astra forecast counts"></dl>
+          <div class="action">
+            <button id="see-counts">Compare counts</button>
+            <small>The prompt withheld the scenario, intended emotion and human votes.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" id="counts" hidden>
+        <div class="setup">
+          <h2>Where do they disagree?</h2>
+          <p>The actor intended sadness.
+            Compare human votes and model predictions for the same performance.</p>
+          <div class="label-controls">
+            <span id="trial-context">Scenario context</span>
+            <div class="options" id="scenario" role="group" aria-labelledby="trial-context">
+              <button data-context="S" aria-pressed="false">With scenario</button>
+              <button data-context="" aria-pressed="true">Without scenario</button>
+            </div>
+            <span id="trial-format">Presentation format</span>
+            <div class="options" id="format" role="group" aria-labelledby="trial-format">
+              <button data-format="D" aria-pressed="false">Textual description</button>
+              <button data-format="V" aria-pressed="true">Animation</button>
+              <button data-format="" aria-pressed="false">No motion (scenario only)</button>
+            </div>
+          </div>
+        </div>
+        <div class="mirror" role="group" aria-label="Observed and forecast counts out of 36">
+          <div class="keys"><strong>Observers</strong><span>out of 36</span><strong>GPT-6.2 Astra</strong></div>
+          <div id="pairs"></div>
+          <p id="distance" aria-live="polite"></p>
+          <p class="pick" hidden></p>
+        </div>
+        <div class="reading">
+          <div aria-live="polite" aria-atomic="true">
+            <p id="evidence"></p>
+            <p id="difference"></p>
+          </div>
+          <a href="#comparison">How the studies combine</a>
+        </div>
+      </div>
+      <noscript>Enable JavaScript for the interactive trial.
+        The performer brings his hands forward, holds his head, squats and shakes his head.
+        In the animation condition, 22 of 36 observers chose sadness, compared with 19 forecast by GPT-6.2 Astra.</noscript>
+    </section>
+
+    <section class="finding" id="human">
+      <div>
+        <h2>Human study</h2>
+        <h3>Viewers recognized the intended emotion more often than readers did.</h3>
+        <p>We asked 180 Japanese adults to judge 180 performances from five DIEM-A actors.
+          Each of five groups of 36 saw just one presentation condition.
+          One lost response left 32,399 recorded choices.</p>
+        <p>Across the four movement conditions, the fitted gain was <strong>10.74 percentage points</strong> for animation over description and <strong>4.73 points</strong> for adding a scenario.</p>
+        <p class="note">The respective 95% confidence intervals were 9.19 to 12.29 and 3.26 to 6.20 percentage points.</p>
+      </div>
+      <figure>
+        <h3>Choices matching the intended emotion</h3>
+        <div class="accuracy" aria-label="Observed recognition accuracy by condition">
+          <div style="--rate:20; --low:18.9; --high:21.1">
+            <span>Scenario only</span><i></i><b>20.0%</b>
+          </div>
+          <div class="blue" style="--rate:24.4; --low:23.2; --high:25.6">
+            <span>Description</span><i></i><b>24.4%</b>
+          </div>
+          <div class="rose" style="--rate:33.9; --low:32.7; --high:35.1">
+            <span>Animation</span><i></i><b>33.9%</b>
+          </div>
+          <div class="blue" style="--rate:28; --low:26.2; --high:29.9">
+            <span>Scenario + description</span><i></i><b>28.0%</b>
+          </div>
+          <div class="rose" style="--rate:39.7; --low:38.1; --high:41.2">
+            <span>Scenario + animation</span><i></i><b>39.7%</b>
+          </div>
+          <div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50%</span></div>
+        </div>
+        <figcaption>Fig. 2 and Table 1. Bars show observed accuracy.
+          Whiskers show 95% confidence intervals for mean observer accuracy.</figcaption>
+      </figure>
+    </section>
+
+    <section id="llm">
+      <div class="finding top-labels">
+        <h2>LLM study</h2>
+        <h3 id="label-heading">A scenario had opposite effects on distributional agreement.</h3>
+        <p>Across five models, adding a scenario raised accuracy against the actor’s intended emotion in both formats.
+          The predicted vote distributions came closer to viewers’ judgments but diverged further from readers’ judgments.</p>
+        <figure id="label-chart" aria-labelledby="label-heading">
+          <div class="label-controls">
+            <span id="results-context">Scenario context</span>
+            <div class="options" role="group" aria-labelledby="results-context">
+              <button data-context="S" aria-pressed="false">With scenario</button>
+              <button data-context="" aria-pressed="true">Without scenario</button>
+            </div>
+            <span id="results-format">Presentation format</span>
+            <div class="options" role="group" aria-labelledby="results-format">
+              <button data-format="D" aria-pressed="true">Textual description</button>
+              <button data-format="V" aria-pressed="false">Animation</button>
+              <button data-format="" aria-pressed="false">No motion (scenario only)</button>
+            </div>
+          </div>
+          <div class="measure-scale" aria-hidden="true">
+            <span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1</span>
+          </div>
+          <dl class="rates">
+            <div>
+              <dt>Human accuracy against <span>the actor’s intended emotion</span></dt>
+              <dd><span class="rate-bar"><b></b></span></dd>
+            </div>
+            <div>
+              <dt>LLM accuracy against <span>the actor’s intended emotion</span></dt>
+              <dd><span class="rate-bar"><b></b></span></dd>
+            </div>
+            <div>
+              <dt>LLM accuracy against <span>observers’ most-voted label</span></dt>
+              <dd><span class="rate-bar"><b></b></span></dd>
+            </div>
+            <div>
+              <dt>Distributional agreement (1&nbsp;−&nbsp;JSD) <span>with a held-out half of observers</span></dt>
+              <dd><span class="rate-bar"><b></b></span></dd>
+            </div>
+          </dl>
+          <div id="rates-status" class="sr-only" role="status" aria-atomic="true"></div>
+          <figcaption>
+            <strong>Human accuracy</strong> is the percentage of individual judgments that matched the actor’s intended emotion.
+            <strong>LLM accuracy</strong> scores each forecast’s top label against either that intention or the full group’s most-voted label for the same performance and condition.
+            The leading label need not win a majority.
+            Ties split credit equally on each side.
+
+            <p><strong>Distributional agreement</strong> compares all 12 predicted vote shares with those of a held-out half of the observers.
+              Both halves served in turn as the reference across 1,000 random splits.
+              This chart and table use 1 − JSD, a similarity score from 0 to 1.
+              A score of 1 means the distributions match exactly.
+              Fig. 3 below reports the original Jensen–Shannon divergence (JSD), where lower is better.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="all-results">
+          <h3 id="results-heading">Results by model and condition</h3>
+          <p class="metric" id="results-key">The chart and the mean rows give equal weight to the first five models listed, the only ones tested in every condition.
+            N/A means the model was not tested in that condition.</p>
+          <div class="table-scroll" role="region" aria-labelledby="results-heading" tabindex="0">
+            <table id="results-table" aria-labelledby="results-heading" aria-describedby="results-key"></table>
+          </div>
+          <figcaption>Descriptive summary of source data for Figs. 2, 3 and 6.
+            Each condition covered 180 performances judged by 36 observers.
+            One missing judgment left 6,479 responses for scenario alone and 6,480 in each other condition.
+            Each tested model contributed one forecast per performance and condition.</figcaption>
+        </figure>
+      </div>
+
+      <div class="finding">
+        <div>
+          <h3>No model matched agreement between two halves of the human group.</h3>
+          <p>All 12 models received the three text conditions.
+            For the two visual conditions, three models received ordered frames and two received videos.
+            Together they produced 8,280 forecasts.</p>
+          <p>For text, forecasts tracked individual performances better than shuffled pairings did.
+            Across <strong>all 46 model and condition pairs</strong>, the other human half came closer to the held-out observers than the model did.</p>
+          <p class="note">Adding a scenario improved agreement with viewers for all five multimodal models.
+            For descriptions it reduced agreement with readers for all 12 models.</p>
+        </div>
+        <figure>
+          <h3>Distance from the same held-out observers</h3>
+          <p class="metric">Mean Jensen–Shannon divergence (JSD).
+            Zero means the distributions are identical.</p>
+          <div class="agreement">
+            <div class="legend"><span>Input</span><span>Human half</span><span>Model range</span></div>
+            <div style="--half:.148; --low:.194; --high:.416">
+              <span>Scenario only</span><i></i><b>0.148</b><b>0.194–0.416</b>
+            </div>
+            <div style="--half:.177; --low:.208; --high:.324">
+              <span>Description</span><i></i><b>0.177</b><b>0.208–0.324</b>
+            </div>
+            <div style="--half:.151; --low:.317; --high:.499">
+              <span>Animation</span><i></i><b>0.151</b><b>0.317–0.499</b>
+            </div>
+            <div style="--half:.173; --low:.228; --high:.336">
+              <span>Scenario + description</span><i></i><b>0.173</b><b>0.228–0.336</b>
+            </div>
+            <div style="--half:.136; --low:.284; --high:.439">
+              <span>Scenario + animation</span><i></i><b>0.136</b><b>0.284–0.439</b>
+            </div>
+            <div class="scale" aria-hidden="true"><span>0</span><span>0.25</span><span>0.50</span></div>
+          </div>
+          <figcaption>Fig. 3. Each dot represents agreement between human halves over 1,000 random splits.
+            Lines span the lowest to highest model means in each condition.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="finding" id="comparison">
+      <div>
+        <h2>Cross-study comparison</h2>
+        <h3>Model forecasts helped most when few people had judged a movement.</h3>
+        <p>We averaged three observers’ label proportions with one model’s forecast, giving each distribution half the weight.
+          We scored the result against 18 other observers’ choices.</p>
+        <p>The combination beat either source alone in all 34 model and condition pairs with movement information.
+          It also beat frequency smoothing in <strong>26 of 34</strong>, with a median reduction of <strong>0.0167</strong> in mean multiclass Brier score.</p>
+        <p class="note">Smoothing used the same group’s label frequencies on the other 179 performances in place of the model.
+          Lower Brier scores mean smaller prediction errors.</p>
+      </div>
+      <figure>
+        <h3>Median Brier score reduction over smoothing</h3>
+        <p class="metric">Select a group size to see the weight given to each forecast.</p>
+        <div class="gains" role="group" aria-label="Number of human observers">
+          <button aria-pressed="true" style="--gain:.0167"><span>3 observers</span><i></i><b>0.0167</b></button>
+          <button aria-pressed="false" style="--gain:.0071"><span>6 observers</span><i></i><b>0.0071</b></button>
+          <button aria-pressed="false" style="--gain:.0026"><span>12 observers</span><i></i><b>0.0026</b></button>
+          <button aria-pressed="false" style="--gain:.0014"><span>18 observers</span><i></i><b>0.0014</b></button>
+        </div>
+        <div class="weights" aria-live="polite">
+          <div><span id="panel">3 observers</span><span id="share">50% forecast</span></div>
+          <div class="ratio" aria-hidden="true"></div>
+        </div>
+        <figcaption>Fig. 7. The model always carried the weight of three observers.
+          Each comparison covered 180 performances and 1,000 random partitions.
+          These exploratory gains depend on group size, model and presentation condition.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

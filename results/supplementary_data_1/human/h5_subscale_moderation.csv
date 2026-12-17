@@ -1,4 +1,0 @@
-hypothesis,analysis_scope,moderator,score,likelihood_ratio_chi_square,df,p_value,supported_at_alpha_05,full_log_likelihood,reduced_log_likelihood,p_value_bh_across_3_subscales
-H5-affective_empathy,exploratory_subscale,Affective empathy,z_affective_empathy,0.992379265378986,4,0.9109493319268852,False,-15447.571552173764,-15448.067741806453,0.9109493319268852
-H5-cognitive_empathy,exploratory_subscale,Cognitive empathy,z_cognitive_empathy,1.8237029737101693,4,0.7681430121127175,False,-15443.936724018897,-15444.848575505752,0.9109493319268852
-H5-associative_empathy,exploratory_subscale,Associative empathy,z_associative_empathy,2.7061821200804843,4,0.6081332550778231,False,-15446.984126597888,-15448.337217657929,0.9109493319268852

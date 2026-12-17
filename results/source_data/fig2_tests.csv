@@ -1,4 +1,0 @@
-hypothesis,term,expected_direction,estimate_log_odds,odds_ratio,odds_ratio_ci95_low,odds_ratio_ci95_high,z,p_value_two_sided,direction_met,supported_at_alpha_05,interpretation
-H1,context,positive,0.29910709047367495,1.348654043740123,1.2283389372994415,1.4807539470298385,6.27367511648476,3.5262391226537397e-10,True,True,Average scenario-context effect across described and visualized movement
-H2,visualized_motion,positive,0.6823415611492937,1.9785051031634069,1.8013880132083313,2.173036799701926,14.260042396516383,3.882185795307583e-46,True,True,Average visualized-motion effect across context levels
-H3,context_x_visualized_motion,negative,0.09108904617806059,1.0953665391197762,0.9087841684309128,1.320256114380638,0.9560587294629742,0.3390425639637994,False,False,Context benefit larger for described than visualized movement
