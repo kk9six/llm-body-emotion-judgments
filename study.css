@@ -170,6 +170,8 @@ video {
   letter-spacing: -.03em;
   color: var(--ink);
 }
+#trial h2 { font-size: clamp(25px, 2.35vw, 30px) }
+#trial h2 span { display: inline-block }
 .explain p, .setup p, .reading p { margin-top: 11px }
 #choices, .prediction { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-block: 24px }
 #choices button, .options button {
@@ -489,6 +491,7 @@ figcaption { margin-top: 20px }
   video { height: clamp(215px, 31svh, 300px) }
   .explain { border-top: 1px solid var(--line); padding: 20px 0 24px }
   #experiment h2 { font-size: 27px }
+  #trial h2 { font-size: min(25px, 7.2vw) }
   .explain p { margin-top: 8px }
   #choices, .prediction { margin-block: 18px }
   #choices { grid-template-columns: repeat(3,1fr) }

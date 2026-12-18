@@ -16,7 +16,7 @@ const description = "“The person puts his hands in front of his body, then hol
 const takeaways = {
   V: "Sadness led both distributions, with 22 votes from viewers and 19 in the forecast. Only one viewer chose shame, but the model predicted seven.",
   D: "The forecast was close on sadness (15 versus 14). It assigned one vote to disgust, which seven readers chose.",
-  S: "The scenario left the outcome open. Both the readers and the model assigned 24 votes to joy, even though the actor intended sadness.",
+  S: "The scenario left the outcome open. Both the readers and the model assigned 24 votes to joy, even though the actor was asked to express sadness.",
   SV: "With the scenario, 32 viewers chose sadness. The model predicted 25, assigning four votes to anger and three to surprise.",
   SD: "Seven readers chose joy, yet the model gave it zero votes. Both distributions still put sadness first."
 };

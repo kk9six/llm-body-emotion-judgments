@@ -35,9 +35,9 @@
         <a href="https://www.cr-ict.riec.tohoku.ac.jp/diem-a/">DIEM-A <span>data source</span></a>
       </div>
       <p class="abstract">
-        We asked 12 large language models to simulate how people would interpret emotions expressed through body movement.
+        We asked 12 large language models to simulate how people would interpret emotion expressions in body movement.
         Combining a model’s simulations with the judgments of three observers improved forecasts of how other observers would respond.
-        Yet the distribution of emotion labels was more consistent between random halves of each observer group than between observers and any model.
+        Yet the distribution of labels chosen by observers was more consistent between random halves of each observer group than between observers and any model.
         <strong>Successful prediction of human judgments does not necessarily imply successful modeling of human perceptual processes.</strong>
       </p>
     </div>
@@ -57,10 +57,10 @@
             The person brings both hands forward, holds his head, squats and shakes his head.</p>
         </div>
         <div class="explain" id="trial">
-          <h2>What emotion do you see?</h2>
+          <h2>What <span>emotion expression</span> do you see?</h2>
           <p>Choose the label that best fits your first impression.
             In this condition, observers watched once without a scenario.</p>
-          <div id="choices" role="group" aria-label="Choose one emotion"></div>
+          <div id="choices" role="group" aria-label="Choose one label for the emotion expression"></div>
           <div class="action">
             <button id="see-forecast">See the forecast</button>
             <small id="response" aria-live="polite">Your choice stays on this page.</small>
@@ -70,11 +70,11 @@
           <h2>How does an LLM simulate 36 people’s judgments?</h2>
           <p>The animation loops here for reference.
             GPT-6.2 Astra received 43 ordered images sampled at four frames per second.
-            In one response, it predicted how 36 Japanese viewers would distribute their votes across twelve emotions.</p>
+            In one response, it predicted how 36 Japanese viewers would distribute their votes across twelve response labels.</p>
           <dl class="prediction" aria-label="GPT-6.2 Astra forecast counts"></dl>
           <div class="action">
             <button id="see-counts">Compare counts</button>
-            <small>The prompt withheld the scenario, intended emotion and human votes.</small>
+            <small>The prompt omitted the scenario, the assigned expression category and the observers’ votes.</small>
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@
       <div class="scene" id="counts" hidden>
         <div class="setup">
           <h2>Where do they disagree?</h2>
-          <p>The actor intended sadness.
+          <p>The actor was asked to express sadness.
             Compare human votes and model predictions for the same performance.</p>
           <div class="label-controls">
             <span id="trial-context">Scenario context</span>
@@ -120,15 +120,16 @@
     <section class="finding" id="human">
       <div>
         <h2>Human study</h2>
-        <h3>Viewers recognized the intended emotion more often than readers did.</h3>
+        <h3>Viewers chose the assigned emotion expression more often than readers did.</h3>
         <p>We asked 180 Japanese adults to judge 180 performances from five DIEM-A actors.
+          For each performance, the actor was asked to portray one of twelve emotion expressions.
           Each of five groups of 36 saw just one presentation condition.
           One lost response left 32,399 recorded choices.</p>
         <p>Across the four movement conditions, the fitted gain was <strong>10.74 percentage points</strong> for animation over description and <strong>4.73 points</strong> for adding a scenario.</p>
         <p class="note">The respective 95% confidence intervals were 9.19 to 12.29 and 3.26 to 6.20 percentage points.</p>
       </div>
       <figure>
-        <h3>Choices matching the intended emotion</h3>
+        <h3>Choices matching the assigned category</h3>
         <div class="accuracy" aria-label="Observed recognition accuracy by condition">
           <div style="--rate:20; --low:18.9; --high:21.1">
             <span>Scenario only</span><i></i><b>20.0%</b>
@@ -156,7 +157,7 @@
       <div class="finding top-labels">
         <h2>LLM study</h2>
         <h3 id="label-heading">A scenario had opposite effects on distributional agreement.</h3>
-        <p>Across five models, adding a scenario raised accuracy against the actor’s intended emotion in both formats.
+        <p>Across five models, adding a scenario raised accuracy against the assigned expression category in both formats.
           The predicted vote distributions came closer to viewers’ judgments but diverged further from readers’ judgments.</p>
         <figure id="label-chart" aria-labelledby="label-heading">
           <div class="label-controls">
@@ -177,11 +178,11 @@
           </div>
           <dl class="rates">
             <div>
-              <dt>Human accuracy against <span>the actor’s intended emotion</span></dt>
+              <dt>Human accuracy against <span>the assigned expression category</span></dt>
               <dd><span class="rate-bar"><b></b></span></dd>
             </div>
             <div>
-              <dt>LLM accuracy against <span>the actor’s intended emotion</span></dt>
+              <dt>LLM accuracy against <span>the assigned expression category</span></dt>
               <dd><span class="rate-bar"><b></b></span></dd>
             </div>
             <div>
@@ -195,8 +196,8 @@
           </dl>
           <div id="rates-status" class="sr-only" role="status" aria-atomic="true"></div>
           <figcaption>
-            <strong>Human accuracy</strong> is the percentage of individual judgments that matched the actor’s intended emotion.
-            <strong>LLM accuracy</strong> scores each forecast’s top label against either that intention or the full group’s most-voted label for the same performance and condition.
+            <strong>Human accuracy</strong> is the percentage of individual choices that matched the category the actor was asked to portray.
+            <strong>LLM accuracy</strong> scores each forecast’s top label against either that category or the full group’s most-voted label for the same performance and condition.
             The leading label need not win a majority.
             Ties split credit equally on each side.
 
